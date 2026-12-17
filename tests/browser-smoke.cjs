@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
    if(u.origin==='https://filmso.me'){
     const file=path.resolve(__dirname,'..','.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
     if(!file.startsWith(path.resolve(__dirname,'..')+path.sep))return route.abort();
-    const data=await fs.readFile(file);const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html';return route.fulfill({body:data,contentType:type});
+    const data=await fs.readFile(file);const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.webp')?'image/webp':file.endsWith('.mp4')?'video/mp4':'text/html';return route.fulfill({body:data,contentType:type});
    }
    if(u.origin!=='https://aaxkcatrdchkjtcniyev.supabase.co')return route.abort();
    const respond=(data,status=200)=>route.fulfill({status,json:data});
@@ -38,6 +38,22 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
   failure=true;await page.goto('https://filmso.me/verified/#type=email&token_hash='+'c'.repeat(64));await page.locator('#continue').click();await expectVisible('#error');assert.match(await page.locator('#error').innerText(),/expired/);
   await page.locator('#email').fill('viewer@example.test');await page.locator('#resend').click();await page.waitForFunction(()=>document.getElementById('headline').textContent==='Check your email.');assert.equal(mailCalls,1);assert(await page.locator('#recover').isDisabled());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);
+  for(const width of [320,390,1280]){
+    await page.setViewportSize({width,height:844});
+    for(const route of ['/', '/fr/']){
+      await page.goto('https://filmso.me'+route);
+      await page.locator('.carousel-slide img').first().waitFor({state:'visible'});
+      assert.equal(await page.locator('.carousel-slide').count(),6);
+      assert.equal(await page.locator('[data-carousel-dot]').count(),6);
+      await page.locator('[data-carousel-next]').click();
+      await page.waitForFunction(()=>document.querySelector('[data-carousel-dot="1"]').getAttribute('aria-current')==='true');
+      assert.equal(await page.locator('video').getAttribute('preload'),'none');
+      assert.equal(await page.locator('video').getAttribute('autoplay'),null);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      await page.locator('.carousel-slide img').first().evaluate(img=>img.decode());
+    }
+  }
+  assert.deepEqual(errors,[]);
   console.log('PASS: mobile-width browser confirmation/recovery, direct/forged/expired links, URL scrubbing, explicit verification, French password validation/show-hide, successful reset, cooldown and no horizontal overflow. All network mocked.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

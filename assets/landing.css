@@ -236,3 +236,15 @@ body{background:var(--bg);}
  .beta{padding-block:66px 61px;}
 }
 @media(prefers-reduced-motion:reduce){.carousel-dots button{transition:none;}}
+
+/* Six-slide launch gallery and a user-controlled, lightweight recording. */
+.carousel-controls{gap:12px;}
+.carousel-dots{gap:2px;}
+.carousel-dots button{width:24px;height:28px;flex-shrink:0;}
+.carousel-dots button::after{inset-inline:8px;}
+.carousel-dots button[aria-current=true]{width:32px;}
+.carousel-arrow{flex-shrink:0;}
+.demo-frame{width:min(100%,290px);}
+.demo-frame video{display:block;width:100%;height:auto;aspect-ratio:384/834;border-radius:14px 14px 0 0;background:#180f0c;}
+.story-copy .demo-note{margin-top:16px;font-size:12px;}
+@media(max-width:600px){.carousel-controls{gap:8px}.carousel-dots button{width:22px}.carousel-dots button[aria-current=true]{width:28px}.demo-frame{width:min(82%,290px);}}
