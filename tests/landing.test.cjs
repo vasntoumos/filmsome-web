@@ -41,3 +41,16 @@ test('French landing has localized navigation, screen captions, and working path
     assert(fr.includes('/assets/screenshots/'+name+'.webp'));
   }
 });
+
+test('December campaign palette and updated feature sections are shared by both languages',()=>{
+  const css=fs.readFileSync(path.join(root,'assets/landing.css'),'utf8');
+  for(const token of ['--bg: #291913','--cream: #f5ebdd','--red: #e75045'])assert(css.includes(token));
+  for(const page of ['index.html','fr/index.html']){
+    const html=fs.readFileSync(path.join(root,page),'utf8');
+    assert.match(html,/<meta name="theme-color" content="#291913">/);
+    assert.match(html,/class="more-cinema" aria-labelledby="more-title"/);
+    assert.equal((html.match(/class="more-item"/g)||[]).length,2);
+    assert.equal((html.match(/id="beta-waitlist-form"/g)||[]).length,1);
+    assert.equal((html.match(/data-carousel-dot="/g)||[]).length,4);
+  }
+});
