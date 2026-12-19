@@ -1,6 +1,6 @@
 # Film.some pre-launch legal and privacy review
 
-**Reviewed 19 December 2026.** This is a release review and an implementation cross-check. The website edition `2027-01-07` uses the planned launch date. It is proposed until the publisher, legal and operational sign-offs below are complete.
+**Reviewed 19 December 2026.** This is a release review and an implementation cross-check. The founder approved edition `1.0`, effective 22 December 2026, adult-only accounts (self-declaration), individual publisher Vasileios Ntoumos and founder-led moderation. Public launch remains 7 January 2027. It is proposed until the publisher, legal and operational sign-offs below are complete.
 
 ## Website changes
 
@@ -65,9 +65,9 @@ Relevant source areas include `src/auth`, `src/notifications`, `src/screens/Live
 
 | Document | Current draft app PR seed | Proposed website launch edition |
 | --- | --- | --- |
-| Terms of Service | `2026-11-05` | `2027-01-07` |
-| Privacy Policy | `2026-11-12` | `2027-01-07` |
-| Guidelines, contact and deletion instructions | No separate acceptance record | `2027-01-07` |
+| Terms of Service | `2026-11-05` | `1.0` |
+| Privacy Policy | `2026-11-12` | `1.0` |
+| Guidelines, contact and deletion instructions | No separate acceptance record | `1.0` |
 
 1. Approve both language versions, the date and the statutory and operational decisions. If release moves, update the displayed effective dates and both agreed version identifiers before anyone accepts the new edition.
 2. In [app PR #185](https://github.com/vasntoumos/filmsome/pull/185) or an approved follow-up, synchronize the email signup versions, the server’s required version pair and the tests. The website PR adds no mobile code or database changes. Preserve an exact copy of the versions shown to users, including the November originals at the pinned website commit.
