@@ -68,13 +68,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
       assert.equal(await page.locator("html").getAttribute("lang"), "fr");
       assert.equal(await page.getByRole("heading", {level: 1}).innerText(), french);
       assert.equal(await page.title(), french + " — film.some");
-      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2027-01-07");
+      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2026-12-22");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
       await page.getByRole("button", {name: "English"}).click();
       assert.equal(await page.locator("html").getAttribute("lang"), "en");
       assert.equal(await page.getByRole("heading", {level: 1}).innerText(), english);
-      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2027-01-07");
+      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2026-12-22");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       assert.equal(await page.locator('footer a[href="/community-guidelines/?lang=en"]').count(), 1);
     }
