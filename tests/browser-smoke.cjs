@@ -53,7 +53,48 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
       await page.locator('.carousel-slide img').first().evaluate(img=>img.decode());
     }
   }
+  const legalPages = {
+    "/terms/": ["Terms of Service", "Conditions d’utilisation"],
+    "/privacy/": ["Privacy Policy", "Politique de confidentialité"],
+    "/community-guidelines/": ["Community Guidelines", "Règles de la communauté"],
+    "/delete-account/": ["Delete your account", "Supprimer votre compte"],
+    "/contact/": ["Contact and support", "Contact et assistance"],
+  };
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({width, height: 844});
+    for (const [pathname, [english, french]] of Object.entries(legalPages)) {
+      const response = await page.goto("https://filmso.me" + pathname + "?lang=fr");
+      assert.equal(response.status(), 200);
+      assert.equal(await page.locator("html").getAttribute("lang"), "fr");
+      assert.equal(await page.getByRole("heading", {level: 1}).innerText(), french);
+      assert.equal(await page.title(), french + " — film.some");
+      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2026-12-22");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+      await page.getByRole("button", {name: "English"}).click();
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert.equal(await page.getByRole("heading", {level: 1}).innerText(), english);
+      assert.equal(await page.locator("main [data-lang]:visible time").getAttribute("datetime"), "2026-12-22");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(await page.locator('footer a[href="/community-guidelines/?lang=en"]').count(), 1);
+    }
+  }
+
+  await page.goto("https://filmso.me/terms/?lang=en");
+  await page.getByRole("link", {name: "Who can see your activity"}).click();
+  assert.equal(new URL(page.url()).hash, "#en-visibility");
+  await page.getByRole("button", {name: "Français"}).click();
+  assert.equal(new URL(page.url()).hash, "#fr-visibility");
+  assert(await page.locator("#fr-visibility").isVisible());
+
+  await page.goto("https://filmso.me/community-guidelines/?lang=fr");
+  await page.getByRole("link", {name: "procédure de contact et de signalement"}).click();
+  assert.equal(new URL(page.url()).hash, "#fr-illegal-content");
+  assert.equal(await page.locator("#fr-illegal-content a").first().getAttribute("href"),
+    "mailto:contact@filmso.me?subject=Signalement%20de%20contenu%20illicite");
+  await page.goto("https://filmso.me/delete-account/?lang=en#en-how");
+  assert.equal(await page.locator("#en-how").count(), 1);
   assert.deepEqual(errors,[]);
-  console.log('PASS: mobile-width browser confirmation/recovery, direct/forged/expired links, URL scrubbing, explicit verification, French password validation/show-hide, successful reset, cooldown and no horizontal overflow. All network mocked.');
+  console.log('PASS: mobile-width browser confirmation/recovery, direct/forged/expired links, URL scrubbing, explicit verification, French password validation/show-hide, successful reset, cooldown, responsive legal pages and localized deep links. All network mocked.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
