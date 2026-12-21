@@ -10,10 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: '24'
       - run: node --check assets/auth-page.js
+      - name: Review lockfile and redacted history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            python3 tools/security-checks.py --base "$BASE_SHA" --secrets
+          else
+            python3 tools/security-checks.py --secrets
+          fi
+      - run: npm audit --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org/ --audit-level=moderate
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npx playwright install --with-deps chromium
