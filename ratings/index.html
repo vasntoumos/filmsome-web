@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://aaxkcatrdchkjtcniyev.supabase.co; frame-src https://embed.letterboxd.com; base-uri 'none'; form-action 'none'">
+<title>Ratings catalogue · film.some</title><link rel="stylesheet" href="./ratings.css">
+<script src="../assets/auth-config.js"></script><script type="module" src="./page.mjs"></script>
+</head><body><main><header><a href="/">film.some</a><h1>Letterboxd ratings catalogue</h1><p>Official rating widgets for films in the catalogue. Select a film to load its widget from Letterboxd.</p></header>
+<section class="toolbar" aria-label="Catalogue controls"><button id="prev" disabled>Previous</button><button id="next" disabled>Next</button><button id="retry" hidden>Retry</button><span id="status" role="status" aria-live="polite">Loading films…</span></section>
+<section id="films" aria-label="Film list"></section><p class="note">Films without a valid TMDB ID are not shown here. Widgets may be unavailable or unrated; no values are inferred.</p>
+<footer><a href="https://letterboxd.com/about/embed-our-ratings/">About Letterboxd ratings embeds</a></footer>
+</main></body></html>
