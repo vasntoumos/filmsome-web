@@ -15,7 +15,7 @@ if(after&&!UUID.test(after))throw Error('Invalid cursor');
 const url=new URL('https://filmso.me/ratings/');
 if(after)url.searchParams.set('after',after);
 const dir=resolve(process.argv[2]??'ratings-review');
-await mkdir(dir,{recursive:true});
+await mkdir(dir);
 const browser=await chromium.launch();
 const records=[];
 let blocked=false, last=null;
@@ -31,7 +31,7 @@ try{
   const row=rows.nth(i),filmId=await row.getAttribute('data-film-id'),tmdbId=Number(await row.getAttribute('data-tmdb-id'));
   if(!UUID.test(filmId))throw Error('Invalid film ID');
   const source=embedUrl(tmdbId),title=await row.locator('h2').innerText();
-  const responsePromise=page.waitForResponse(r=>r.request().resourceType()==='document'&&new URL(r.url()).origin==='https://embed.letterboxd.com'&&!r.request().redirectedTo(),{timeout:15000});
+  const responsePromise=page.waitForResponse(r=>r.request().resourceType()==='document'&&new URL(r.url()).origin==='https://embed.letterboxd.com'&&(r.status()<300||r.status()>=400),{timeout:15000});
   await row.locator('.load-rating').click();
   const response=await responsePromise;
   if(blocked||!response.ok()||!/^\/(?:tmdb\/\d+|film\/[a-z0-9-]+)\/embed-histogram\/$/.test(new URL(response.url()).pathname))throw Error('Provider unavailable; no retry');
@@ -47,6 +47,5 @@ try{
   await new Promise(r=>setTimeout(r,2000));
  }
 }finally{
- await writeFile(resolve(dir,'review.json'),JSON.stringify({records,resumeAfter:last,blocked},null,2),{flag:'wx'});
- await browser.close();
+ try{await writeFile(resolve(dir,'review.json'),JSON.stringify({records,resumeAfter:last,blocked},null,2),{flag:'wx'});}finally{await browser.close();}
 }
