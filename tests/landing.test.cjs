@@ -3,72 +3,52 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-test('landing page renders actual optimized product screenshots',()=>{
-  for(const name of ['invites','activity','home-programme','selected-screening','community','conversation']){
-    assert(home.includes('./assets/screenshots/'+name+'.webp'),name+' missing from homepage');
-    assert(fs.statSync(path.join(root,'assets','screenshots',name+'.webp')).size>1000);
-  }
-  assert(home.includes('data-screenshot-carousel'));
-  assert(home.includes('data-carousel-next'));
-  assert(home.includes('data-carousel-prev'));
-});
-test('landing keeps brand, contact and legal paths',()=>{
-  assert(home.includes('you. a film.someone else.'));
-  for(const p of ['/privacy/','/terms/','/contact/','/delete-account/'])assert(home.includes(p));
-});
-test('landing carousel remains lightweight and user-controlled',()=>{
-  const js=fs.readFileSync(path.join(root,'assets/carousel.js'),'utf8');
-  assert(js.includes('scrollTo'));
-  assert(!js.includes('setInterval('));
-  const css=fs.readFileSync(path.join(root,'assets/landing.css'),'utf8');
-  assert(css.includes('scroll-snap-type'));
-  assert(css.includes('prefers-reduced-motion'));
-});
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
-test('French landing has localized navigation, screen captions, and working paths',()=>{
-  const fr=fs.readFileSync(path.join(root,'fr','index.html'),'utf8');
-  assert.match(home,/href="\/fr\/" lang="fr"/);
-  assert.match(fr,/<html lang="fr">/);
-  assert.match(fr,/href="\/" lang="en"/);
-  assert.match(fr,/aria-current="page" aria-label="Français, langue actuelle"/);
-  assert.match(fr,/href="\/privacy\/\?lang=fr"/);
-  assert.match(fr,/id="beta-waitlist-form"/);
-  assert.match(fr,/data-screenshot-carousel/);
-  assert.match(fr,/le bon film passe déjà quelque part/);
-  assert.doesNotMatch(fr,/<a href="#how-it-works">How it works<\/a>/);
-  for(const name of ['invites','activity','home-programme','selected-screening','community','conversation']) {
-    assert(fr.includes('/assets/screenshots/'+name+'.webp'));
-  }
-});
-
-test('December campaign palette and updated feature sections are shared by both languages',()=>{
-  const css=fs.readFileSync(path.join(root,'assets/landing.css'),'utf8');
-  for(const token of ['--bg: #291913','--cream: #f5ebdd','--red: #e75045'])assert(css.includes(token));
-  for(const page of ['index.html','fr/index.html']){
-    const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert.match(html,/<meta name="theme-color" content="#291913">/);
-    assert.match(html,/class="more-cinema" aria-labelledby="more-title"/);
-    assert.equal((html.match(/class="more-item"/g)||[]).length,2);
-    assert.equal((html.match(/id="beta-waitlist-form"/g)||[]).length,1);
-    assert.equal((html.match(/data-carousel-dot="/g)||[]).length,6);
-  }
-});
-
-test('December video is local, lightweight and plays only on request',()=>{
-  const video=path.join(root,'assets','screenshots','programme-preview.mp4');
-  assert(fs.statSync(video).size>1000&&fs.statSync(video).size<500000);
-  for(const name of ['home-programme','community','conversation','selected-screening']){
-    const b=fs.readFileSync(path.join(root,'assets','screenshots',name+'.webp'));
+test('launch pages use authentic, optimized local screenshots and the supplied wordmark',()=>{
+  for(const name of ['community','programme','screening','classics','friends','conversation']){
+    const b=fs.readFileSync(path.join(root,'assets','launch',name+'.webp'));
     assert.equal(b.toString('ascii',0,4),'RIFF');
     assert.equal(b.toString('ascii',8,12),'WEBP');
-    assert(b.length<120000);
+    assert(b.length>1000&&b.length<120000);
   }
+  const logo=fs.readFileSync(path.join(root,'assets','launch','wordmark.png'));
+  assert.equal(logo.readUInt32BE(16),2130);
+  assert.equal(logo.readUInt32BE(20),640);
   for(const page of ['index.html','fr/index.html']){
-    const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert.match(html,/<video controls playsinline muted preload="none"/);
-    assert.doesNotMatch(html,/<video[^>]*autoplay/);
-    assert.match(html,/programme-preview\.mp4/);
-    assert.equal((html.match(/class="carousel-slide"/g)||[]).length,6);
+    const html=read(page);
+    for(const name of ['community','programme','screening','classics','friends','conversation'])assert(html.includes('/assets/launch/'+name+'.webp'));
+    assert.equal((html.match(/src="\/assets\/launch\/wordmark\.png"/g)||[]).length,2);
+    assert.equal((html.match(/class="screen"/g)||[]).length,6);
+    assert.match(html,/id="gallery"/);
+    assert.match(html,/id="prev"/);
+    assert.match(html,/id="next"/);
   }
+});
+test('launch maintains bilingual canonical routes, legal links and local official store badges',()=>{
+  const en=read('index.html'),fr=read('fr/index.html');
+  assert.match(en,/<html lang="en">/);
+  assert.match(fr,/<html lang="fr">/);
+  assert.match(en,/find your cinema people\./);
+  assert.match(fr,/votre bande de cinéphiles\./);
+  assert.match(en,/a little note from Vasilis\./);
+  assert.match(fr,/un petit mot de Vasilis\./);
+  for(const [html,lang] of [[en,'en'],[fr,'fr']]){
+    assert.match(html,/href="\/fr\/" lang="fr"/);
+    assert.match(html,/href="\/" lang="en"/);
+    for(const route of ['privacy','terms','contact','delete-account','community-guidelines']) assert(html.includes('href="/'+route+'/?lang='+lang+'"'));
+    assert(html.includes('/assets/launch/app-store-'+lang+'.svg'));
+    assert(html.includes('rel="canonical" href="https://filmso.me/'+(lang==='fr'?'fr/':'')+'"'));
+    assert.match(html,/id="download-modal"/);
+  }
+});
+test('launch remains lightweight, user-controlled and ready for the approved App Store URL',()=>{
+  const js=read('assets/launch/app.js'),css=read('assets/launch/style.css');
+  assert(js.includes('scrollTo'));
+  assert(!js.includes('setInterval('));
+  assert(css.includes('scroll-snap-type'));
+  assert(css.includes('prefers-reduced-motion'));
+  assert(css.includes('--bg:#160f0c'));
+  assert.match(js,/const APP_STORE_URL = /);
+  assert.doesNotMatch(js,/supabase|fetch\(/i);
 });
