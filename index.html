@@ -1,218 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#291913">
-  <meta name="description" content="film.some is a social cinema app for making plans with friends. Real Paris screenings, invitations, and cinema diaries. Made in Paris.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="film.some — you. a film.someone else.">
-  <meta property="og:description" content="The social app for going to the cinema together. Paris first.">
-  <title>film.some — you. a film.someone else.</title>
-  <link rel="canonical" href="https://filmso.me/">
-  <link rel="alternate" hreflang="en" href="https://filmso.me/">
-  <link rel="alternate" hreflang="fr" href="https://filmso.me/fr/">
-  <link rel="alternate" hreflang="x-default" href="https://filmso.me/">
-  <link rel="stylesheet" href="./assets/landing.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160F0C">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Meet other cinephiles in Paris, make friends over a film, and find rare screenings in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="film.some — find your cinema people.">
+<meta property="og:description" content="Meet other cinephiles in Paris, make friends over a film, and find rare screenings in seconds.">
+<meta property="og:url" content="https://filmso.me/">
+<link rel="canonical" href="https://filmso.me/">
+<link rel="alternate" hreflang="en" href="https://filmso.me/">
+<link rel="alternate" hreflang="fr" href="https://filmso.me/fr/">
+<link rel="alternate" hreflang="x-default" href="https://filmso.me/">
+<title>film.some — find your cinema people.</title>
+<link rel="icon" href="/assets/launch/icon.png">
+<link rel="stylesheet" href="/assets/launch/style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="site-header" id="top">
-      <a class="wordmark" href="#top" aria-label="film.some home">film<span class="red-dot">.</span>some</a>
-      <nav class="desktop-links" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#social">The social side</a>
-        <a href="#beta">Beta</a>
-      </nav>
-      <div class="header-actions"><nav class="language-switch" aria-label="Language / Langue"><a href="/" lang="en" aria-current="page" aria-label="English, current language">EN</a><span aria-hidden="true">/</span><a href="/fr/" lang="fr" aria-label="Voir le site en français">FR</a></nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
-        <span></span><span></span>
-      </button></div>
-      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <a href="#how-it-works">How it works</a>
-        <a href="#social">The social side</a>
-        <a href="#beta">Beta access</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Made in Paris · iOS beta</p>
-          <h1 id="hero-title" class="hero-title" aria-label="you. a film.someone else.">
-            <span class="hero-soft">you. a</span><span class="hero-wordplay"><strong>film<span class="red-dot">.</span>some</strong><span class="hero-ending">one else.</span></span>
-          </h1>
-          <p class="hero-description">the social app for going to the cinema together.</p>
-          <a class="primary-button" href="#beta">Try the iOS beta <span aria-hidden="true">↗</span></a>
-          <p class="hero-subline">The screenings. The people. The evenings.</p>
-        </div>
-        <div class="hero-visual" id="app-preview" aria-label="Swipe through six real film.some app screens">
-          <div class="carousel" data-screenshot-carousel role="region" aria-roledescription="carousel" aria-label="film.some app screenshots">
-            <div class="carousel-track" id="app-screens" tabindex="0" aria-label="Swipe left or right to browse the app screenshots">
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 6: Programme">
-                <div class="slide-phone"><img src="./assets/screenshots/home-programme.webp" alt="Paris programme with film posters, date filters and cinema choices." width="720" height="1565" fetchpriority="high" decoding="async"></div>
-                <figcaption><strong>01 / programme</strong><span>find your next film.</span></figcaption>
-              </figure>
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 6: Community">
-                <div class="slide-phone"><img src="./assets/screenshots/community.webp" alt="Community feed with upcoming public cinema plans; avatars obscured." width="720" height="1565" loading="lazy" decoding="async"></div>
-                <figcaption><strong>02 / community</strong><span>see who's going.</span></figcaption>
-              </figure>
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 6: Conversation">
-                <div class="slide-phone"><img src="./assets/screenshots/conversation.webp" alt="Conversation about a screening of Beau Travail; names and avatars obscured." width="720" height="1565" loading="lazy" decoding="async"></div>
-                <figcaption><strong>03 / conversation</strong><span>start a conversation.</span></figcaption>
-              </figure>
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 6: Your plan">
-                <div class="slide-phone"><img src="./assets/screenshots/selected-screening.webp" alt="Selected screening of The Devils with cinema, time and Going action." width="720" height="1565" loading="lazy" decoding="async"></div>
-                <figcaption><strong>04 / your plan</strong><span>make it a night.</span></figcaption>
-              </figure>
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 6: Invitations">
-                <div class="slide-phone"><img src="./assets/screenshots/invites.webp" alt="Invitation list with cinema outings; names obscured." width="720" height="1565" loading="lazy" decoding="async"></div>
-                <figcaption><strong>05 / invitations</strong><span>bring your people.</span></figcaption>
-              </figure>
-              <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 6: Activity">
-                <div class="slide-phone"><img src="./assets/screenshots/activity.webp" alt="Friends activity showing planned cinema visits; names and avatars obscured." width="720" height="1565" loading="lazy" decoding="async"></div>
-                <figcaption><strong>06 / activity</strong><span>keep up with friends.</span></figcaption>
-              </figure>
-            </div>
-            <div class="carousel-controls">
-              <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous screenshot" aria-controls="app-screens" disabled>←</button>
-              <div class="carousel-dots" aria-label="Choose screenshot">
-                <button type="button" data-carousel-dot="0" aria-label="Show Programme" aria-current="true"></button>
-                <button type="button" data-carousel-dot="1" aria-label="Show Community" aria-current="false"></button>
-                <button type="button" data-carousel-dot="2" aria-label="Show Conversation" aria-current="false"></button>
-                <button type="button" data-carousel-dot="3" aria-label="Show Your plan" aria-current="false"></button>
-                <button type="button" data-carousel-dot="4" aria-label="Show Invitations" aria-current="false"></button>
-                <button type="button" data-carousel-dot="5" aria-label="Show Activity" aria-current="false"></button>
-              </div>
-              <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next screenshot" aria-controls="app-screens">→</button>
-            </div>
-            <p class="visual-note">swipe or use arrows <span aria-hidden="true">↗</span> · real app screens, names obscured</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="slim-rule" aria-hidden="true"></div>
-
-      <section class="section-intro" id="how-it-works">
-        <p class="section-kicker">The idea</p>
-        <h2>make cinema plans.<br><em>with people.</em></h2>
-        <p>Find a screening you like, let your friends know you're going, and make a night of it.</p>
-      </section>
-
-      <section class="story story-programme" aria-labelledby="find-title">
-        <div class="story-copy">
-          <span class="story-index">01 <span>/</span> FIND YOUR FILM</span>
-          <h2 id="find-title">the good films are already playing.</h2>
-          <p>From the classics at Christine Cinema Club to whatever's on tonight. Browse real screenings across Paris.</p>
-        </div>
-        <figure class="shot-frame shot-programme">
-          <img src="./assets/screenshots/home-programme.webp" alt="Actual film.some programme showing The Devils, GoodFellas, La La Land and other Paris screenings." width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>01 — Real screenings, across Paris</figcaption>
-        </figure>
-      </section>
-
-      <section class="story story-going" aria-labelledby="plan-title">
-        <div class="story-copy">
-          <span class="story-index">02 <span>/</span> MAKE A PLAN</span>
-          <h2 id="plan-title">going? say so.</h2>
-          <p>Pick a screening. Mark yourself as going. Share your plan publicly, with friends, or keep it private.</p>
-        </div>
-        <figure class="shot-frame shot-selected">
-          <img src="./assets/screenshots/selected-screening.webp" alt="Actual film.some screening selection with time, cinema, Going and ticket actions." width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>02 — Your screening, your privacy</figcaption>
-        </figure>
-      </section>
-
-      <section class="story story-social" id="social" aria-labelledby="social-title">
-        <div class="story-copy">
-          <span class="story-index">03 <span>/</span> BRING YOUR PEOPLE</span>
-          <h2 id="social-title">don't go alone.<br><em>unless you want to.</em></h2>
-          <p>Send an invite, see who's joining, or plan a private film night at home. And keep up with what your friends are seeing.</p>
-        </div>
-        <div class="social-previews">
-          <figure class="preview-tile">
-            <div class="preview-crop"><img src="./assets/screenshots/invites.webp" alt="Actual film.some invitation list showing screening plans." width="720" height="1565" loading="lazy" decoding="async"></div>
-            <figcaption>Invites <span>↗</span></figcaption>
-          </figure>
-          <figure class="preview-tile">
-            <div class="preview-crop"><img src="./assets/screenshots/activity.webp" alt="Actual film.some Friends Activity feed." width="720" height="1565" loading="lazy" decoding="async"></div>
-            <figcaption>Activity <span>↗</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="story story-demo" id="app-demo" aria-labelledby="demo-title">
-        <div class="story-copy">
-          <span class="story-index">THE APP IN ACTION</span>
-          <h2 id="demo-title">from the programme to your evening.</h2>
-          <p>A real look at film.some: browse the films, choose a screening and open its details.</p>
-          <p class="demo-note">Short app recording · no sound</p>
-        </div>
-        <figure class="shot-frame demo-frame">
-          <video controls playsinline muted preload="none" width="384" height="834" poster="./assets/screenshots/home-programme.webp" aria-label="film.some programme demonstration">
-            <source src="./assets/screenshots/programme-preview.mp4" type="video/mp4">
-            <a href="./assets/screenshots/programme-preview.mp4">Watch the video</a>
-          </video>
-          <figcaption>A glimpse of the app</figcaption>
-        </figure>
-      </section>
-
-      <section class="more-cinema" aria-labelledby="more-title">
-        <p class="section-kicker">More than the programme</p>
-        <h2 id="more-title">the film is only part of the evening.</h2>
-        <div class="more-grid">
-          <article class="more-item"><p class="section-kicker">04 / Explore</p><h3>find your people.</h3><p>Discover community cinema plans, join screening conversations and follow cinema clubs.</p></article>
-          <article class="more-item"><p class="section-kicker">05 / Your cinema diary</p><h3>keep the evening.</h3><p>Remember the films you saw, the cinemas you visited and the nights you spent at the movies.</p></article>
-        </div>
-      </section>
-
-      <section class="beta" id="beta" aria-labelledby="beta-title">
-        <p class="section-kicker">Starting in Paris</p>
-        <h2 id="beta-title">see you at the cinema.</h2>
-        <p>film.some is currently being tested on iPhone. Want to be part of it?</p>
-        <form class="beta-form" id="beta-waitlist-form" aria-label="Request beta access">
-          <label class="beta-label" for="beta-email">your email address</label>
-          <div class="beta-input-row">
-            <input id="beta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
-            <button class="primary-button" type="submit">Request access <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="beta-honeypot" aria-hidden="true"><label>Leave this field blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <label class="beta-consent"><input type="checkbox" name="consent" required><span>I agree to receive an email about film.some beta access. No marketing emails. <a href="/privacy/">Privacy policy</a></span></label>
-        </form>
-        <p class="beta-feedback" id="beta-feedback" role="status" aria-live="polite"></p>
-        <p class="beta-small">iOS TestFlight · Paris first · invitations sent manually</p>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-brand">film<span class="red-dot">.</span>some</div>
-      <p>An independent cinema project, born in Paris.</p>
-      <nav aria-label="Legal and contact links">
-        <a href="https://filmso.me/privacy/">Privacy</a>
-        <a href="https://filmso.me/terms/">Terms</a>
-        <a href="https://filmso.me/community-guidelines/">Community Guidelines</a>
-        <a href="https://filmso.me/contact/">Contact</a>
-        <a href="https://filmso.me/delete-account/">Delete account</a>
-      </nav>
-      <small>© 2026 film.some</small>
-    </footer>
+<header class="wrap header">
+  <a class="brand" href="#top" aria-label="film.some home"><img src="/assets/launch/wordmark.png" alt="film.some" width="2130" height="640"></a>
+  <div class="header-right">
+    <span class="city">PARIS</span>
+    <div class="languages" aria-label="Language">
+      <a href="/fr/" lang="fr" data-lang="fr" aria-label="Français">FR</a><span aria-hidden="true">/</span><a href="/" lang="en" data-lang="en" aria-current="page" aria-label="English">EN</a>
+    </div>
   </div>
-  <script src="./assets/carousel.js" defer></script>
-  <script src="./assets/beta-waitlist.js" defer></script>
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
-      mobileMenu.hidden = isOpen;
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mobileMenu.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open navigation menu');
-    }));
-  </script>
+</header>
+<main id="top">
+  <section class="wrap intro">
+    <div class="intro-text">
+      <h1 data-i="hero">find your cinema people.</h1>
+      <p class="lead" data-i="lead">Meet other cinephiles in Paris, make friends over a film, and find rare screenings in seconds.</p>
+      <p class="aside-text" data-i="aside">Someone else loves that obscure film too. ♡</p>
+    </div>
+    <div class="action-area" id="download">
+      <a class="store-badge" href="#download" data-download aria-label="Download on the App Store"><img id="store-badge-img" src="/assets/launch/app-store-en.svg" alt="Download on the App Store" width="180" height="60"></a>
+      <p class="availability" data-i="android">Android<br>coming soon.</p>
+    </div>
+  </section>
+  <section class="gallery-section" id="experience">
+    <div class="wrap gallery-header">
+      <h2 data-i="look">A little look inside.</h2>
+      <div class="gallery-nav" aria-label="Screenshot navigation"><button id="prev" type="button" data-i="previous">Back</button><button id="next" type="button" data-i="next">Next</button></div>
+    </div>
+    <div class="gallery-scroll" id="gallery" tabindex="0" aria-label="Film.some screenshots">
+      <figure class="screen" data-image="community"><img src="/assets/launch/community.webp" alt="Film.some community screenings including After Hours and Chungking Express" width="800" height="1739"><figcaption data-i="community">See who’s going.</figcaption></figure>
+      <figure class="screen" data-image="programme"><img src="/assets/launch/programme.webp" alt="Film.some programme with cinema and film filters, dates and new releases" width="800" height="1739"><figcaption data-i="programme">Find a film.</figcaption></figure>
+      <figure class="screen" data-image="screening"><img src="/assets/launch/screening.webp" alt="Film.some screening information and friends going to No Country for Old Men" width="800" height="1739" loading="lazy"><figcaption data-i="screening">Choose a screening.</figcaption></figure>
+      <figure class="screen" data-image="classics"><img src="/assets/launch/classics.webp" alt="Film.some programme of classic films including Her and Autumn Sonata" width="800" height="1739" loading="lazy"><figcaption data-i="classics">Rediscover a classic.</figcaption></figure>
+      <figure class="screen" data-image="friends"><img src="/assets/launch/friends.webp" alt="Film.some friends activity showing cinema plans" width="706" height="1536" loading="lazy"><figcaption data-i="friends">Make plans with friends.</figcaption></figure>
+      <figure class="screen" data-image="conversation"><img src="/assets/launch/conversation.webp" alt="Film.some conversation about a screening of Deep End" width="800" height="1739" loading="lazy"><figcaption data-i="conversation">Talk cinema.</figcaption></figure>
+    </div>
+    <div class="wrap gallery-foot"><p data-i="galleryNote">Actual app screenshots. Swipe for more.</p><span id="gallery-count" aria-live="polite">1 / 6</span></div>
+  </section>
+  <section class="wrap details" aria-labelledby="details-title">
+    <h2 id="details-title" data-i="detailsTitle">The film.some idea.</h2>
+    <div class="detail-list">
+      <article><h3 data-i="d1">Make cinema friends.</h3><p data-i="d1p">Find people who are going to the films you love. Add friends, discover cinema clubs, and make plans around a screening.</p></article>
+      <article><h3 data-i="d2">Rare screenings, minus the detective work.</h3><p data-i="d2p">The Paris cinema programme, made simple. Search by film or director, filter rare screenings and classics, and see where and when to go.</p></article>
+      <article><h3 data-i="d3">Go together. Or go solo.</h3><p data-i="d3p">Share your plans with friends or keep them private, join screening conversations, and revisit your nights in your cinema diary.</p></article>
+    </div>
+  </section>
+  <section class="wrap note-section">
+    <div class="note">
+      <img src="/assets/launch/icon.png" class="note-icon" alt="" width="52" height="52">
+      <div>
+        <h2 data-i="noteTitle">a little note from Vasilis.</h2>
+        <p data-i="noteBody">Paris has too many films and never enough evenings. I wanted to find the screenings I’d be sad to miss, and the people who wanted to see them too. So I made film.some.</p>
+        <p class="signoff" data-i="signoff">See you at the cinema <span aria-label="love">♡</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap expansion" aria-labelledby="expansion-title">
+    <h2 id="expansion-title" data-i="expansionTitle">Paris first. <span aria-label="love">♡</span></h2>
+    <p data-i="expansionBody">More cities around the world are on our watchlist.</p>
+  </section>
+</main>
+<footer class="wrap footer">
+  <div class="footer-first"><a class="brand" href="#top"><img src="/assets/launch/wordmark.png" alt="film.some" width="2130" height="640"></a><a class="footer-download" href="#download" data-i="getApp">Get the app</a></div>
+  <nav aria-label="Legal"><a href="/privacy/?lang=en" data-legal="privacy" data-i="privacy">Privacy</a><a href="/terms/?lang=en" data-legal="terms" data-i="terms">Terms</a><a href="/contact/?lang=en" data-legal="contact" data-i="contact">Contact</a><a href="/community-guidelines/?lang=en" data-legal="community-guidelines" data-i="guidelines">Community guidelines</a><a href="/delete-account/?lang=en" data-legal="delete-account" data-i="deleteAccount">Delete account</a></nav>
+  <p class="copyright">© 2027 film.some. <span data-i="appleCredit">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</span></p>
+</footer>
+<dialog id="download-modal">
+  <div class="modal-card">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <img src="/assets/launch/icon.png" width="66" height="66" alt="">
+    <h2 data-i="modalTitle">almost showtime.</h2>
+    <p data-i="modalBody">The App Store link will be available shortly.</p>
+    <button class="modal-done" type="button" data-i="modalDone">See you soon ♡</button>
+  </div>
+</dialog>
+<script src="/assets/launch/app.js"></script>
 </body>
 </html>

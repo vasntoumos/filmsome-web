@@ -7,12 +7,8 @@ const root = path.resolve(__dirname, "..");
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "assets/beta-waitlist.js"), "utf8");
 
-test("landing replaces broken contact CTA with a private beta request form", () => {
-  assert.match(home, /id="beta-waitlist-form"/);
-  assert.match(home, /type="email"[^>]+required/);
-  assert.match(home, /type="checkbox"[^>]+required/);
-  assert.match(home, /assets\/beta-waitlist\.js/);
-  assert.doesNotMatch(home, /href="https:\/\/filmso\.me\/contact\/"[^>]*>Ask for beta access/);
+test("launch homepage retires the beta signup UI while keeping the beta handler free of privileged credentials", () => {
+  assert.doesNotMatch(home, /id="beta-waitlist-form"|assets\/beta-waitlist\.js/);
   assert.doesNotMatch(script, /SUPABASE_SERVICE_ROLE_KEY|sb_secret_|service_role/);
 });
 
@@ -80,3 +76,4 @@ test("French beta submission translates rate-limit errors",async()=>{
   assert.match(h.feedback.textContent,/Trop de demandes/);
   assert.equal(h.feedback.dataset.state,"error");
 });
+
