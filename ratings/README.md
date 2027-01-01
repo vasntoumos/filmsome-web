@@ -40,3 +40,10 @@ FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED=AUTHORIZED_MANUAL_WIDGET_REVIEW n
 Review the output before applying with the approved operator connection. Only verified scores are inserted, current film UUID and TMDB ID are checked again, and existing scores are never overwritten. Nothing is written automatically. This is a temporary operator workflow; it does not restore access for the blocked automated importer. No live provider calls are made by tests.
 
 Generate the current prioritized Paris manifest with the read-only `tools/ratings-review-queue.sql` using the existing authorized operator connection. It takes the first 200 missing ratings by next screening (21 days), excludes demo/archived/unapproved sources, and does not change the database. If no candidates are returned, there is nothing to review.
+
+
+## One-page programme display
+
+`/ratings/programme/` uses the existing public, read-only programme discovery RPC, with the same 21 Paris calendar dates, a fixed per-load clock, and bounded keyset pagination (500 films per database call, up to 2,000). It displays the full selected catalogue on a single page, missing-score films by default or all upcoming films via the selector. No GitHub refresh job is necessary: Refresh programme loads the current own-database catalogue without reloading existing visible widget elements. No source credentials or new Supabase grants are added.
+
+Each full official widget uses the unchanged provider URL and native browser lazy-loading for ordinary visible scrolling. Never crop attribution or load all hundreds of third-party frames concurrently. Stop widgets if access is denied. No script reads cross-origin frames, captures screenshots, changes request identity, retries denied requests, extracts numbers, or writes scores. This is a display page only. Numerical acquisition/storage and automated capture still require the appropriate provider authorization; the blocked GitHub acquisition job is independent.

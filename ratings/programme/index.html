@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://aaxkcatrdchkjtcniyev.supabase.co; frame-src https://embed.letterboxd.com; base-uri 'none'; form-action 'none'">
+<title>Programme ratings · film.some</title><link rel="stylesheet" href="../ratings.css"><link rel="stylesheet" href="./programme.css">
+<script src="../../assets/auth-config.js"></script><script type="module" src="./programme.mjs"></script>
+</head><body><main>
+<header><a href="/ratings/">film.some</a><h1>Paris · Programme ratings</h1><p>All films in the next 21 Paris calendar dates. Official widgets load as you scroll.</p></header>
+<section class="toolbar" aria-label="Programme controls"><label for="scope">Show</label><select id="scope"><option value="missing">Missing ratings</option><option value="all">All upcoming films</option></select><button id="refresh">Refresh programme</button><button id="pause">Stop widgets</button></section>
+<p id="summary" role="status" aria-live="polite">Loading programme…</p>
+<section id="programme" aria-label="Film ratings"></section>
+<footer><a href="/ratings/">Back to catalogue</a> · <a href="https://letterboxd.com/about/embed-our-ratings/">About Letterboxd embeds</a></footer>
+</main></body></html>
