@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src https://embed.letterboxd.com; base-uri 'none'; form-action 'none'">
+<title>Ratings review · film.some</title><link rel="stylesheet" href="../ratings.css"><link rel="stylesheet" href="./review.css">
+<script type="module" src="./review.mjs"></script>
+</head><body><main>
+<header><a href="/ratings/">film.some</a><h1>Review missing ratings</h1><p>Open one official widget at a time and record only the weighted average you can verify. If access is denied, stop and export your progress.</p></header>
+<section class="toolbar"><label for="queue">Review queue (.json)</label><input id="queue" type="file" accept=".json,application/json"><button id="export" disabled>Export review</button></section>
+<p id="progress" role="status" aria-live="polite">Choose a review queue to begin.</p>
+<section id="current" class="film" hidden><h2 id="film-title"></h2><p id="film-meta"></p>
+<div class="widget"><button id="load">Load official widget</button><div id="widget"></div><p id="widget-status" role="status"></p></div>
+<form id="score-form"><label for="score">Verified weighted average (out of 5)</label><input type="text" inputmode="decimal" id="score" autocomplete="off" disabled>
+<label class="review-confirm"><input id="confirm" type="checkbox" disabled> I checked that the film and year match and the score is visible in the official widget.</label><button id="save" type="submit" disabled>Save and next</button></form>
+<div class="toolbar"><button id="unavailable" disabled>Widget unavailable or no score</button><button id="stop" disabled>Access denied — stop review</button></div></section>
+<p id="error" role="alert"></p>
+<footer><a href="/ratings/">Back to ratings catalogue</a> · <a href="https://letterboxd.com/about/embed-our-ratings/">About Letterboxd embeds</a></footer>
+</main></body></html>

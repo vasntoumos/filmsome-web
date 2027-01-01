@@ -21,3 +21,22 @@ FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED=AUTHORIZED_EMBED_SCREENSHOT node 
 Inspect the SQL before running via the existing authorized operator connection. The generated transaction only inserts reviewed missing scores after rechecking current film UUID and TMDB ID; conflicts preserve existing ratings. No service credentials in the website or screenshots. Verify resulting counts and individual score/provenance matches in Supabase. No unattended scheduler enabled. The capture path and OCR have no live acceptance evidence until a specifically authorized test succeeds.
 
 Run focused tests: node --test tests/ratings-lab.test.cjs.
+
+
+## Missing-ratings review mode (January 2027)
+
+The 30 and 31 December 2026 automated runs failed on the actual official embed document with HTTP 403, not on the website catalogue. The catalogue files had not changed since 23 December. No change to iframe origin, URL or referrer policy is made to try to bypass a denial.
+
+The separate `/ratings/review/` page accepts a local JSON manifest, displays exactly one film at a time, and loads the original official widget only after a deliberate click. There is no automation, proxy, cross-origin frame reading, or database access on this page. Confirm the visible title/year and exact displayed score; mark unavailable if a score cannot be established. If the provider denies access, stop immediately and export partial progress. The browser cannot infer HTTP status from the cross-origin frame load event.
+
+Manifest format: `{"version":1,"method":"manual_widget","records":[{"filmId":"<film UUID>","tmdbId":123,"title":"Film title","titleEn":null,"year":2000,"firstScreening":null}]}`. Maximum 200 records, ordered by the operator's priority. Exported JSON can be reopened later to continue only pending rows after access has been resolved. It contains no credentials. Keep review files private.
+
+Only use the review process for authorized manual acquisition, storage and public redisplay. The existing offline SQL generator accepts this manifest format using a distinct explicit confirmation:
+
+```sh
+FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED=AUTHORIZED_MANUAL_WIDGET_REVIEW node tools/ratings-reviewed-import.mjs filmsome-ratings-review.json > /tmp/ratings-reviewed.sql
+```
+
+Review the output before applying with the approved operator connection. Only verified scores are inserted, current film UUID and TMDB ID are checked again, and existing scores are never overwritten. Nothing is written automatically. This is a temporary operator workflow; it does not restore access for the blocked automated importer. No live provider calls are made by tests.
+
+Generate the current prioritized Paris manifest with the read-only `tools/ratings-review-queue.sql` using the existing authorized operator connection. It takes the first 200 missing ratings by next screening (21 days), excludes demo/archived/unapproved sources, and does not change the database. If no candidates are returned, there is nothing to review.

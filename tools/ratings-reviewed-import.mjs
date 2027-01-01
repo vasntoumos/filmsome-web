@@ -18,7 +18,12 @@ export function reviewedSql(input) {
  "\n), inserted as (insert into public.film_letterboxd_ratings(film_id,tmdb_id,rating,retrieved_at,source_reference) select s.* from supplied s join public.films f on f.id=s.film_id and f.tmdb_id=s.tmdb_id where not f.is_demo and f.archived_at is null on conflict (film_id) do nothing returning film_id,rating) select count(*) as inserted from inserted;\ncommit;\n";
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
- if(process.env.FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED!=='AUTHORIZED_EMBED_SCREENSHOT')throw Error('Specific provider authorization required');
  if(process.argv.length!==3)throw Error('Usage: node tools/ratings-reviewed-import.mjs review.json');
- process.stdout.write(reviewedSql(JSON.parse(await readFile(process.argv[2],'utf8'))));
+ const input=JSON.parse(await readFile(process.argv[2],'utf8'));
+ if(input?.method==='manual_widget'){
+  if(process.env.FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED!=='AUTHORIZED_MANUAL_WIDGET_REVIEW')throw Error('Specific provider authorization required');
+  const {readReviewQueue}=await import('../ratings/review-model.mjs');
+  input.records=readReviewQueue(input);
+ }else if(process.env.FILMSOME_LETTERBOXD_EMBED_ACQUISITION_APPROVED!=='AUTHORIZED_EMBED_SCREENSHOT')throw Error('Specific provider authorization required');
+ process.stdout.write(reviewedSql(input));
 }
