@@ -6,6 +6,7 @@ const cards=new Map();
 function makeCard(f){
  const card=document.createElement('article');card.className='programme-film';card.dataset.filmId=f.id;
  const heading=document.createElement('h2'),meta=document.createElement('p'),widget=document.createElement('div'),footer=document.createElement('a');
+ widget.className='programme-widget';
  footer.textContent='Open on Letterboxd';footer.target='_blank';footer.rel='noopener noreferrer';
  card.append(heading,meta,widget,footer);
  return {card,heading,meta,widget,footer,tmdbId:null};
@@ -26,6 +27,7 @@ function updateCard(entry,f){
 function render(){
  const count=programmeCounts(films),selection=programmeSelection(films,$('scope').value);
  const visible=new Set(selection.map(f=>f.id));
+ $('print').disabled=paused||!selection.length;
  // Keep existing visible frames mounted across refreshes; never retry a failed frame automatically.
  for(const [id,entry] of cards)if(!visible.has(id)){entry.card.remove();cards.delete(id);}
  // Preserve the node order for unchanged rows. New/reordered rows are inserted in place.
@@ -44,6 +46,11 @@ async function refresh(){
  catch{$('summary').textContent=hasLoaded?'Programme refresh failed. Keeping the last successful list.':'Programme unavailable. Try refreshing the programme.';}
  finally{busy=false;$('refresh').disabled=false;}
 }
+$('layout').addEventListener('click',()=>{
+ const compact=document.querySelector('main').classList.toggle('compact');
+ $('layout').setAttribute('aria-pressed',String(compact));
+});
+$('print').addEventListener('click',()=>{if(hasLoaded&&!paused)window.print();});
 $('scope').addEventListener('change',()=>{if(hasLoaded)render();});
 $('refresh').addEventListener('click',refresh);
 $('pause').addEventListener('click',()=>{paused=true;$('pause').disabled=true;if(hasLoaded)render();});
